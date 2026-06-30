@@ -1,0 +1,102 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0" />
+  <title>Calculator</title>
+  <link href="https://fonts.googleapis.com/css2?family=JetBrains+Mono:wght@400;500;700&family=Sora:wght@500;600;700;800&display=swap" rel="stylesheet" />
+  <link rel="stylesheet" href="style.css" />
+</head>
+<body>
+
+<div class="top-bar">
+  <span class="title-rule"></span>
+  <span class="page-title-text">Calculator</span>
+  <span class="title-rule"></span>
+  <button class="history-toggle" id="historyToggle" aria-label="View calculation history" title="History">
+    🕘
+    <span class="history-badge" id="historyBadge" hidden>0</span>
+  </button>
+</div>
+
+<div class="calc" role="application" aria-label="Calculator">
+
+  <!-- ── DISPLAY ── -->
+  <div class="display" id="display" aria-live="polite" aria-atomic="true">
+    <div class="expr-line" id="exprLine" aria-label="Expression"></div>
+    <div class="value-row">
+      <div class="value-num" id="valueNum" aria-label="Current value">0</div>
+      <button class="del-btn" id="delBtn" aria-label="Delete last digit (Backspace)" title="Backspace">⌫</button>
+    </div>
+  </div>
+
+  <!-- ── BUTTON GRID ── -->
+  <div class="btn-grid" role="group" aria-label="Calculator buttons">
+
+    <!-- Row 1: Functions + Divide -->
+    <button class="btn btn-fn"  id="btnAC"  data-act="clear"    aria-label="All Clear">AC</button>
+    <button class="btn btn-fn"              data-act="sign"     aria-label="Toggle sign (+/−)">+/−</button>
+    <button class="btn btn-fn"              data-act="pct"      aria-label="Percentage">%</button>
+    <button class="btn btn-op"              data-act="op"       data-val="/" aria-label="Divide">÷</button>
+
+    <!-- Row 2 -->
+    <button class="btn btn-num"             data-act="dig"      data-val="7">7</button>
+    <button class="btn btn-num"             data-act="dig"      data-val="8">8</button>
+    <button class="btn btn-num"             data-act="dig"      data-val="9">9</button>
+    <button class="btn btn-op"              data-act="op"       data-val="*" aria-label="Multiply">×</button>
+
+    <!-- Row 3 -->
+    <button class="btn btn-num"             data-act="dig"      data-val="4">4</button>
+    <button class="btn btn-num"             data-act="dig"      data-val="5">5</button>
+    <button class="btn btn-num"             data-act="dig"      data-val="6">6</button>
+    <button class="btn btn-op"              data-act="op"       data-val="-" aria-label="Subtract">−</button>
+
+    <!-- Row 4 -->
+    <button class="btn btn-num"             data-act="dig"      data-val="1">1</button>
+    <button class="btn btn-num"             data-act="dig"      data-val="2">2</button>
+    <button class="btn btn-num"             data-act="dig"      data-val="3">3</button>
+    <button class="btn btn-op"              data-act="op"       data-val="+" aria-label="Add">+</button>
+
+    <!-- Row 5 -->
+    <button class="btn btn-num btn-zero"    data-act="dig"      data-val="0" aria-label="Zero">0</button>
+    <button class="btn btn-num"             data-act="dot"      aria-label="Decimal point">.</button>
+    <button class="btn btn-eq"              data-act="eq"       aria-label="Equals (Enter)">=</button>
+
+  </div>
+</div>
+
+<!-- ── KEYBOARD HINTS ── -->
+<div class="kb-bar">
+  <span class="key">0–9</span> digits &nbsp;
+  <span class="key">+-×/</span> operators &nbsp;
+  <span class="key">Enter</span> = &nbsp;
+  <span class="key">Esc</span> clear &nbsp;
+  <span class="key">⌫</span> delete &nbsp;
+  <span class="key">n</span> ± &nbsp;
+  <span class="key">h</span> history
+</div>
+
+<!-- ── HISTORY OVERLAY + PANEL ── -->
+<div class="history-overlay" id="historyOverlay"></div>
+
+<aside class="history-panel" id="historyPanel" aria-label="Calculation history" aria-hidden="true">
+  <div class="history-head">
+    <h2>History</h2>
+    <div class="history-head-actions">
+      <button class="history-clear" id="historyClear" aria-label="Clear all history">Clear All</button>
+      <button class="history-close" id="historyClose" aria-label="Close history">✕</button>
+    </div>
+  </div>
+
+  <div class="history-list" id="historyList"></div>
+
+  <div class="history-empty" id="historyEmpty">
+    <span class="he-icon">🕘</span>
+    <p>No calculations yet</p>
+    <span class="he-sub">Your equation history will show up here</span>
+  </div>
+</aside>
+
+<script src="script.js"></script>
+</body>
+</html>
